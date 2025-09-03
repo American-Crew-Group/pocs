@@ -1,0 +1,8 @@
+type: tool
+language: node
+project:
+  name: testing-pipeline
+  description: testing-pipeline
+  owner: development
+  maintainers:
+    - 'David Nuñez <david.nunez.dev@gmail.com>'
