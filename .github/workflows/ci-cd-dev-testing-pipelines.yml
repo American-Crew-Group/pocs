@@ -1,0 +1,25 @@
+name: ci/cd dev
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - services/testing-pipelines/**
+      - '!services/testing-pipelines/README.md'
+    branches-ignore:
+      - 'main'
+
+jobs:
+  integration_deployment:
+    uses: American-Crew-Group/pipelines/.github/workflows/ec2-docker-automatic-deploy-in-dev.yml@main
+    with:
+      target_deployment: 'development'
+    secrets:
+      gh_token: ${{ secrets.GH_TOKEN }}
+      aws_account_id: ${{ secrets.AWS_ACCOUNT_ID_DEFAULT_DEV }}
+      aws_region: ${{ secrets.AWS_REGION_DEFAULT_DEV }}
+      aws_oidc_role: ${{ secrets.AWS_OIDC_ROLE_DEFAULT_DEV }}
+      docker_args: AWS_ACCESS_KEY_ID=inherit
+        AWS_SECRET_ACCESS_KEY=inherit
+        AWS_REGION=inherit
+        AWS_ACCOUNT_ID=${{ secrets.AWS_ACCOUNT_ID_DEFAULT_DEV }}
+        IMAGE_URL_MODELS=${{ secrets.AWS_ACCOUNT_ID_DEFAULT_DEV }}.dkr.ecr.${{ secrets.AWS_REGION_DEFAULT_DEV }}.amazonaws.com/testing-pipelines
